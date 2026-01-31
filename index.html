@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Chatbot</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        .chatbox {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        input {
+            width: 75%;
+            padding: 8px;
+        }
+        button {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chatbox">
+    <h3>🤖 Advanced Chatbot</h3>
+    <div class="messages" id="messages"></div>
+    <br>
+    <input type="text" id="userInput" placeholder="Ask something..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let message = input.value;
+    if (message.trim() === "") return;
+
+    let messagesDiv = document.getElementById("messages");
+    messagesDiv.innerHTML += "<b>You:</b> " + message + "<br>";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: message})
+    })
+    .then(response => response.json())
+    .then(data => {
+        messagesDiv.innerHTML += "<b>Bot:</b> " + data.reply + "<br><br>";
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    });
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
